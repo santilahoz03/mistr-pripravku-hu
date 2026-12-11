@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felületkezelési útmutató fához</title>
+<style>
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+.cover { page-break-after: always; background: #14181C; width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30mm 25mm; }
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 26pt; font-weight: 900; color: #FFC21A; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 12pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+.page { page-break-after: always; width: 210mm; min-height: 297mm; padding: 0; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: #14181C; color: #FFC21A; padding: 8pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 12pt; }
+h2 { font-size: 13pt; font-weight: 700; color: #14181C; margin: 14pt 0 8pt; border-left: 4px solid #FFC21A; padding-left: 8pt; }
+h3 { font-size: 11pt; font-weight: 700; color: #14181C; margin: 10pt 0 5pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p, .info-box ul { margin: 0; font-size: 10pt; }
+
+.tip-box { background: #EBF4FF; border: 1px solid #BDD8F5; border-left: 4px solid #5B9BFF; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.tip-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5B9BFF; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.tip-box p { margin: 0; font-size: 10pt; }
+
+.warn-box { background: #FFF8E7; border: 1px solid #FFDC80; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.warn-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #8A6900; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.warn-box p { margin: 0; font-size: 10pt; }
+
+.method-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 8pt; padding: 12pt 14pt; margin: 8pt 0; }
+.method-name { font-size: 13pt; font-weight: 700; color: #14181C; margin: 0 0 2pt; }
+.method-tags { display: flex; gap: 5pt; flex-wrap: wrap; margin: 4pt 0 8pt; }
+.tag { font-size: 7.5pt; padding: 2pt 6pt; border-radius: 3pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tag-easy { background: #D4F7E0; color: #0A6B2E; }
+.tag-mid { background: #FFF3CD; color: #8A6900; }
+.tag-hard { background: #FDECEA; color: #9B2020; }
+.tag-indoor { background: #E8EFF5; color: #2C4A66; }
+.tag-outdoor { background: #E8F5E9; color: #2E7D32; }
+.tag-fast { background: #F0E8FF; color: #5B2D8A; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 10pt; }
+.steps li { counter-increment: step; padding: 7pt 10pt 7pt 38pt; position: relative; border-bottom: 1px solid #E1D9C8; font-size: 10.5pt; line-height: 1.6; color: #333A42; }
+.steps li:last-child { border-bottom: none; }
+.steps li::before { content: counter(step); position: absolute; left: 10pt; top: 7pt; background: #FFC21A; color: #14181C; font-size: 9pt; font-weight: 900; width: 20pt; height: 20pt; border-radius: 50%; text-align: center; line-height: 20pt; }
+
+.grit-row { display: flex; align-items: center; gap: 8pt; padding: 5pt 0; border-bottom: 1px solid #E1D9C8; }
+.grit-num { font-size: 11pt; font-weight: 700; color: #5B9BFF; width: 50pt; }
+.grit-desc { font-size: 10pt; color: #4A5259; flex: 1; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+</style>
+</head>
+<body>
+<!-- BORÍTÓ -->
+<div class="cover">
+  <div class="cover-brand">Sablonmester · Felületkezelési útmutató</div>
+  <div class="cover-border">
+    <div class="cover-title">Felületkezelési<br>útmutató<br>fához</div>
+    <div class="cover-sub">A nyers fától a tökéletes felületig</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Csiszolás, pác, olaj, lakk, viasz — lépésről lépésre.<br>Gyakorlati útmutató az otthoni műhelyhez.</div>
+  </div>
+</div>
+
+<!-- 1. OLDAL: BEVEZETŐ -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató</span><span class="page-header-num">1</span></div>
+  <div class="page-content">
+    <h1>A felületkezelés nem csak esztétika</h1>
+    <p>A kezeletlen fa magába szívja a nedvességet, fogja a foltokat, zsugorodik és reped. A helyes felületkezelés védi az egész projektet, és évekkel vagy évtizedekkel megnöveli az élettartamát.</p>
+    <p>Ez az útmutató végigvezet az első csiszolópapírtól a végső fényes vagy matt felületig — és segít kiválasztani a megfelelő megoldást minden projekttípushoz.</p>
+    <div class="info-box">
+      <div class="info-box-title">Mit tartalmaz ez az útmutató</div>
+      <ul>
+        <li>Csiszolás lépésről lépésre (szemcsézet, technika, hibák)</li>
+        <li>A felületkezelők áttekintése: olajok, lakkok, viasz, lazúrok</li>
+        <li>A projekthez megfelelő felületkezelés kiválasztása</li>
+        <li>Felvitel: technikák minden módszerhez</li>
+        <li>Rétegek közötti csiszolás és többrétegű kezelés</li>
+        <li>Gyakori hibák és javításuk</li>
+        <li>Biztonság a vegyi anyagokkal végzett munkánál</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 2. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Csiszolás</span><span class="page-header-num">2</span></div>
+  <div class="page-content">
+    <h1>Csiszolás — mindennek az alapja</h1>
+    <p>Helyes csiszolás nélkül nem lesz jó a felület. A lakk vagy az olaj minden karcolást és egyenetlenséget kiemel — nem takarja el.</p>
+    <h2>Szemcsézeti skála</h2>
+    <div class="grit-row"><span class="grit-num">P60–P80</span><span class="grit-desc">Durva — anyagot távolít el, kiegyenlíti az egyenetlenségeket, javítja a hibákat. A nyomai mindig látszanak.</span></div>
+    <div class="grit-row"><span class="grit-num">P100–P120</span><span class="grit-desc">Közepes — az elkészült felületek szokásos kezdőszemcséje. Eltávolítja a durva csiszolás nyomait.</span></div>
+    <div class="grit-row"><span class="grit-num">P150</span><span class="grit-desc">Finom — az olajok és lazúrok szokásos záró szemcséje. Sima felület látható karcok nélkül.</span></div>
+    <div class="grit-row"><span class="grit-num">P180</span><span class="grit-desc">Nagyon finom — lakkokhoz és kifejezett erezetű fafajtákhoz (dió, cseresznye).</span></div>
+    <div class="grit-row"><span class="grit-num">P220–P240</span><span class="grit-desc">Extra finom — a lakk- vagy keményolaj-rétegek közötti csiszolás.</span></div>
+    <div class="grit-row" style="border:none;"><span class="grit-num">P320+</span><span class="grit-desc">Polírozás — a lakkok végső megmunkálása. Olajokhoz általában nem használják.</span></div>
+    <div class="tip-box">
+      <div class="tip-box-title">Alapszabály</div>
+      <p>Soha ne hagyj ki egynél több szemcsézeti fokozatot (P80 → P120 → P180). A P80-ról P180-ra ugrás nem működik — a P80 durva karcait csak elfeded, a lakk pedig láthatóvá teszi őket.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 3. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Csiszolási technika</span><span class="page-header-num">3</span></div>
+  <div class="page-content">
+    <h1>Csiszolási technika</h1>
+    <h2>Kézi csiszolás</h2>
+    <p>Mindig a fa rostirányában csiszolj. Keresztben csak P80–P100-nál csiszolj a gyors kiegyenlítéshez, utána azonnal térj át a rostirányra. Használj csiszolótuskót — egy darab parafa vagy műanyag a csiszolópapír alatt megakadályozza az ujjak egyenetlen nyomását.</p>
+    <h2>Excentercsiszoló (ROS)</h2>
+    <p>A legjobb választás nagy felületekhez. A gép maga is megakadályozza a csiszolási minta kialakulását — mozgasd lassan a felületen, nyomás nélkül. Minél lassabb a mozgás, annál jobb az eredmény. Mindig P150-nel vagy P180-nal fejezd be kézzel, rostirányban.</p>
+    <div class="info-box">
+      <div class="info-box-title">Lépésről lépésre</div>
+      <ol style="margin:0;padding-left:16pt;font-size:10pt;line-height:1.7;">
+        <li>Kezdd P100-zal vagy P120-szal (új, megmunkált fához)</li>
+        <li>Térj át P150-re rostirányban</li>
+        <li>Töröld át ronggyal (távolítsd el a port)</li>
+        <li>Nedvesítsd meg szivaccsal — a fa „felborzolódik” (felállnak a rostok)</li>
+        <li>Száradás után finoman P180-nal, rostirányban</li>
+        <li>Töröld le tiszta ronggyal vagy sűrített levegővel</li>
+        <li>Vidd fel a felületkezelés első rétegét</li>
+      </ol>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Figyelem — a fa felborzolódása</div>
+      <p>A szivaccsal való nedvesítés után a fának TELJESEN meg kell száradnia (min. 1 óra), mielőtt felviszed a felületkezelést. Nedves fa a lakk alatt = garantált problémák.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 4. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Olajok</span><span class="page-header-num">4</span></div>
+  <div class="page-content">
+    <h1>Olajos felületkezelések</h1>
+    <div class="method-card">
+      <div class="method-name">Lenolaj (nyers és főzött)</div>
+      <div class="method-tags"><span class="tag tag-easy">Könnyű</span><span class="tag tag-indoor">Beltér</span></div>
+      <p>A legtermészetesebb változat. Mélyen behatol a fába, kiemeli a természetes erezetet. A nyers olaj nagyon lassan szárad (napok). A főzött 24 órán belül megszárad. Eredmény: matt, természetes megjelenés.</p>
+      <p><strong>Felvitel:</strong> rongyal vagy ecsettel felvinni, 15–20 percig hagyni beszívódni, a felesleget letörölni. 3–5× ismételni, a rétegek között száradási idővel.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Keményviaszos olaj (Osmo, Rubio, Bona)</div>
+      <div class="method-tags"><span class="tag tag-mid">Közepes</span><span class="tag tag-indoor">Beltér</span></div>
+      <p>Az olaj behatolását és a viasz védelmét ötvözi. Vízálló és folttaszító, könnyen javítható. Szabvány padlókhoz és bútorokhoz. Drága, de évekig tart.</p>
+      <p><strong>Felvitel:</strong> vékony réteg rongyal, rostirányban, a felesleget 30 percen belül letörölni. 24 óra múlva második réteg vagy köztes csiszolás P220-szal.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Tikolaj és kültéri olajok</div>
+      <div class="method-tags"><span class="tag tag-easy">Könnyű</span><span class="tag tag-outdoor">Kültér</span></div>
+      <p>Kifejezetten kültéri használatra készült — teraszokhoz, kerti bútorokhoz. UV-szűrőket tartalmaz. Egyszerűen felvihető, de évente meg kell újítani.</p>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Biztonság — olajos rongyok</div>
+      <p>Az olajos rongyok öngyulladással meggyulladhatnak! Használat után terítsd ki őket sima felületen, vagy tedd vizes edénybe. Soha ne tárold összegyűrve zárt edényben.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 5. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Lakkok</span><span class="page-header-num">5</span></div>
+  <div class="page-content">
+    <h1>Lakkok és átlátszó bevonatok</h1>
+    <div class="method-card">
+      <div class="method-name">Vízzel hígítható lakk (akril)</div>
+      <div class="method-tags"><span class="tag tag-easy">Könnyű</span><span class="tag tag-fast">Gyors száradás</span><span class="tag tag-indoor">Beltér</span></div>
+      <p>Gyors száradás (1–2 óra), alacsony szag, könnyű tisztítás. Nem ad olyan mély fényt, mint a klasszikus lakkok. Ideális kezdőknek és beltéri bútorokhoz.</p>
+      <p><strong>Felvitel:</strong> ecsettel vagy hengerrel. Minden réteg után köztes csiszolás (P220). Min. 3 réteg a tartós felülethez.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Poliuretán lakk (PU)</div>
+      <div class="method-tags"><span class="tag tag-mid">Közepes</span><span class="tag tag-indoor">Beltér</span><span class="tag tag-outdoor">Kültér</span></div>
+      <p>A legellenállóbb védőréteg. Kemény, vegyszerálló, hosszú élettartam. Szagos, hosszabb száradás (4–8 óra), szellőztetés szükséges. Padlókhoz, konyhai pultokhoz, munkafelületekhez.</p>
+      <p><strong>Felvitel:</strong> ecset vagy szórópisztoly. Minden réteg után köztes csiszolás P220-szal. Legalább 2–3 réteg.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Sellak (French polish)</div>
+      <div class="method-tags"><span class="tag tag-hard">Nehéz</span><span class="tag tag-indoor">Csak beltér</span></div>
+      <p>Természetes gyanta. Gyönyörű, mély fény, de érzékeny a vízre és az alkoholra. Dekoratív darabokhoz és restaurálásra. Speciális tamponnal, körkörös mozdulatokkal viszik fel.</p>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Ecset vagy szórópisztoly?</div>
+      <p>Otthoni műhelyben: egy jó minőségű szintetikus ecset a munkák 90 %-ához elég. A szórópisztoly egyenletesebb eredményt ad, de több előkészületet (takarás) és gyakorlatot igényel.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 6. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Viasz, lazúrok</span><span class="page-header-num">6</span></div>
+  <div class="page-content">
+    <div class="section-label">Egyéb felületkezelések</div>
+    <div class="method-card">
+      <div class="method-name">Viaszolás (méhviasz, karnaubaviasz)</div>
+      <div class="method-tags"><span class="tag tag-easy">Könnyű</span><span class="tag tag-indoor">Beltér</span></div>
+      <p>Természetes védelem, szép matt fény. Alkalmas a sablonok csúszófelületeire (vezetősínek, szánok). Dekoratív darabokhoz. Alacsony nedvesség- és hőállóság — konyhai pultokhoz nem ajánlott.</p>
+      <p><strong>Felvitel:</strong> ronggyal rostirányban bedörzsölni, 10–15 percig hagyni beszívódni, tiszta ronggyal kifényesíteni.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Lazúr (pigmentált vagy átlátszó)</div>
+      <div class="method-tags"><span class="tag tag-easy">Könnyű</span><span class="tag tag-outdoor">Kültér és beltér</span></div>
+      <p>Behatol a fába, és pigmentet hagy maga után — megőrzi az erezetet, árnyalatot ad. Kültéri és beltéri használatra. A legegyszerűbb módja a szín megváltoztatásának az erezet elfedése nélkül.</p>
+      <p><strong>Felvitel:</strong> ecset vagy szivacs. A felesleget mindig le kell törölni — a húzás végén a foltok csúnyán néznek ki.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Pác (vízbázisú vagy alkoholos)</div>
+      <div class="method-tags"><span class="tag tag-mid">Közepes</span><span class="tag tag-indoor">Beltér</span></div>
+      <p>Az erezet elfedése nélkül színezi a fát. A vízbázisú pác felborzolja a rostokat — száradás után P220-szal csiszolni. Az alkoholos gyorsan szárad, kisebb a borzolódás. Pácolás után mindig védőréteget (lakk vagy olaj) kell felvinni.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Kezelések kombinálása</div>
+      <p>Pác + lakk = szín maximális védelemmel.<br>
+      Pác + olaj = szín természetes megjelenéssel.<br>
+      Olaj + viasz = maximális természetesség, minimális védelem.<br>
+      PU lakk = maximális védelem, kevesebb természetesség.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 7. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Választás</span><span class="page-header-num">7</span></div>
+  <div class="page-content">
+    <h1>Milyen felületkezelést válassz a projektedhez?</h1>
+    <div class="info-box">
+      <div class="info-box-title">Konyhai pult / munkafelület</div>
+      <p>→ <strong>Keményviaszos olaj</strong> (Osmo 3032) vagy <strong>PU lakk</strong>. Víz-, hő- és folttűrés szükséges. Az olajat könnyebb javítani (egy réteget kell hozzáadni); a lakk tovább bírja.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Beltéri bútor</div>
+      <p>→ <strong>Lenolaj</strong> vagy <strong>keményviaszos olaj</strong> a természetes megjelenésért. <strong>Akril lakk</strong> több védelemért. Sötét fához (dió) — az olaj önmagában elég.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Kerti bútor / kültéri elemek</div>
+      <p>→ <strong>Tikolaj</strong> vagy <strong>UV-szűrős lazúr</strong>. Évente vagy két évente megújítani. Védőréteg nélkül a fa kint 1–2 év alatt megszürkül.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Sablonok és szerszámok a műhelyben</div>
+      <p>→ <strong>Viasz</strong> a csúszófelületekre (szánok, vezetősínek). <strong>Lenolaj</strong> a fogantyúkra és a toldatokra. A precíziós sablonoknak nem kell szép felület — az kell, hogy csússzanak.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Fajátékok és gyerektárgyak</div>
+      <p>→ <strong>CSAK nem mérgező kezelések</strong> — lenolaj, méhviasz vagy tanúsított gyerekolajok. Semmilyen oldószeres lakk.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Dekoratív darabok</div>
+      <p>→ Pác + lakk a színért és a védelemért. Vagy sellak a maximális mélységért. Ízlés kérdése — matt vagy fényes?</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 8. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Hibák és javítások</span><span class="page-header-num">8</span></div>
+  <div class="page-content">
+    <h1>Gyakori hibák és javításuk</h1>
+    <h2>Lakkproblémák</h2>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Légbuborékok a lakkban</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Ok:</strong> Túl gyors felvitel, vagy a lakkot túlkeverték.<br><strong>Javítás:</strong> Száradás után finoman P320-szal, új réteg lassabban, kisebb nyomással felvíve.</p>
+    </div>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Por a lakkban</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Ok:</strong> A műhely nem volt elég tiszta. A por lerakódott, amíg a lakk száradt.<br><strong>Javítás:</strong> Száradás után finoman P320–P400-zal, új réteg tisztább környezetben vagy a szabadban.</p>
+    </div>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">A lakk leválik</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Ok:</strong> A fa nem volt száraz, vagy szennyezett volt (zsír, kézről származó olaj).<br><strong>Javítás:</strong> Csiszolás csupasz fáig, zsírtalanítás acetonnal, újra felvinni.</p>
+    </div>
+    <h2>Olajproblémák</h2>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Az olaj nem szárad meg / ragacsos</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Ok:</strong> Túl vastag réteg, alacsony hőmérséklet vagy olajfelesleg a felületen.<br><strong>Javítás:</strong> A felesleget ásványi terpentinnel megnedvesített ronggyal letörölni, hagyni megszáradni.</p>
+    </div>
+    <div class="tip-box" style="margin-top:12pt;">
+      <div class="tip-box-title">Általános szabály</div>
+      <p>A felületkezelési problémák 90 %-át ezek okozzák: piszkos vagy nedves fa, túl vastag réteg, vagy elégtelen csiszolási előkészítés. Ellenőrizd ezt a hármat, és az eredmények drámaian javulnak.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 9. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Rétegek</span><span class="page-header-num">9</span></div>
+  <div class="page-content">
+    <h1>Többrétegű felületkezelés — hogyan csináld</h1>
+    <p>Egyetlen réteg sosem elég a teljes védelemhez. Minden réteg vékony — több réteg = erősebb védelem és mélyebb eredmény.</p>
+    <h2>Köztes csiszolás</h2>
+    <p>A lakk vagy keményolaj minden rétege között finom köztes csiszolás szükséges. A cél: eltávolítani a porszemeket, a légbuborékokat és a felvitelből származó egyenetlenségeket — nem pedig lecsiszolni a réteget.</p>
+    <div class="info-box">
+      <div class="info-box-title">Köztes csiszolás — szemcsézet</div>
+      <p>Vízzel hígítható lakk: P220 vagy P240<br>
+      PU lakk: P220–P320<br>
+      Keményviaszos olaj: P220–P280<br>
+      Természetes olaj: köztes csiszolás nem szükséges</p>
+    </div>
+    <h2>Tipikus eljárás bútorhoz (lakk)</h2>
+    <ol class="steps">
+      <li>Csiszolás P150-ig, felborzolás szivaccsal, száradás, P180</li>
+      <li>1. lakkréteg — 10 % vízzel vagy terpentinnel hígítva (fajtától függően)</li>
+      <li>Száradás (a gyártó szerint), P220 — könnyedén, nyomás nélkül</li>
+      <li>2. lakkréteg — normál sűrűségű</li>
+      <li>Száradás, P240 köztes csiszolás</li>
+      <li>3. lakkréteg — záró, vékony</li>
+      <li>Teljes száradás után (24–48 óra): P320 vagy vékony viasz a végső fényért</li>
+    </ol>
+    <div class="tip-box">
+      <div class="tip-box-title">Az első réteg hígítása</div>
+      <p>A hígított első réteg jobban behatol a fába, és alapként működik. Nem sűrű réteg = kevesebb buborék, jobb tapadás a további rétegeknek.</p>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+<!-- 10. OLDAL -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Felületkezelési útmutató · Biztonság</span><span class="page-header-num">10</span></div>
+  <div class="page-content">
+    <h1>Biztonság a vegyi anyagokkal végzett munkánál</h1>
+    <div class="warn-box">
+      <div class="warn-box-title">Olajos rongyok — tűzveszély</div>
+      <p>Az olajjal vagy keményviaszos olajjal átitatott rongyok önmagukban is meggyulladhatnak, ha összegyűrve maradnak. Mindig: terítsd ki őket sima felületen, vagy tedd az összegyűrt rongyokat fedeles, vizes edénybe. Megszáradás után biztonságosan kidobhatók.</p>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Lakkok és oldószerek</div>
+      <p>Jól szellőző helyen dolgozz. Szerves gőzök elleni szűrős védőmaszk. Nyílt láng nélkül a környéken.</p>
+    </div>
+    <div class="info-box" style="margin-top:14pt;">
+      <div class="info-box-title">Alapkészlet a felületkezeléshez</div>
+      <p>• P120, P150, P180, P220 csiszolópapírok<br>
+      • Csiszolótuskó<br>
+      • Tiszta pamut rongyok (nem szintetikus)<br>
+      • Jó minőségű szintetikus ecset (a minőség az árral arányos)<br>
+      • Keményviaszos olaj vagy lenolaj<br>
+      • Akril lakk univerzális munkához<br>
+      • Viasz a sablonok csúszófelületeire</p>
+    </div>
+    <div class="closing" style="padding:20pt 0 0;">
+      <div class="closing-check">✓</div>
+      <div class="closing-title">Most már tudod, mit kell tenned.</div>
+      <p class="closing-p">A helyes felületkezelés egy átlagos projektből olyan projektet csinál, amelyre büszke vagy. A Sablonmester tervei mindig megmondják, milyen felületkezelést ajánlunk.</p>
+      <div class="closing-brand">Sablonmester · 80 terv műhelysablonokhoz</div>
+    </div>
+  </div>
+  <div class="page-footer">Sablonmester · Felületkezelési útmutató</div>
+</div>
+
+</body>
+</html>

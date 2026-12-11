@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haladó sablonok — 25 terv igényes projektekhez</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --dark: #14181C;
+    --gold: #FFC21A;
+    --blue: #5B9BFF;
+    --paper: #F4EFE4;
+    --mid: #2A3240;
+    --light-text: #C8D0DC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #fff;
+    color: var(--dark);
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+@page { size: 210mm 297mm; margin: 0; }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .page:last-child { page-break-after: auto; }
+
+  /* ===== COVER ===== */
+  .cover {
+    background: var(--dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20mm;
+    text-align: center;
+  }
+  .cover-badge {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 8pt;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 12mm;
+  }
+  .cover-title {
+    font-size: 36pt;
+    font-weight: 900;
+    line-height: 1.1;
+    color: white;
+    margin-bottom: 6mm;
+  }
+  .cover-title span { color: var(--gold); }
+  .cover-subtitle {
+    font-size: 13pt;
+    color: var(--light-text);
+    margin-bottom: 14mm;
+    max-width: 130mm;
+    line-height: 1.6;
+  }
+  .cover-count {
+    display: flex;
+    align-items: center;
+    gap: 10mm;
+    margin-bottom: 14mm;
+  }
+  .count-box {
+    background: var(--mid);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 8px 18px;
+    text-align: center;
+  }
+  .count-box .num {
+    font-size: 26pt;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .count-box .lbl {
+    font-size: 7.5pt;
+    color: var(--light-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .cover-border {
+    position: absolute;
+    top: 10mm; left: 10mm; right: 10mm; bottom: 10mm;
+    border: 2px solid rgba(255,194,26,0.25);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  .cover-footer {
+    position: absolute;
+    bottom: 14mm;
+    font-size: 8pt;
+    color: rgba(200,208,220,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ===== INTRO PAGE ===== */
+  .intro-page {
+    background: var(--paper);
+    padding: 18mm 18mm 14mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 5mm;
+    margin-bottom: 10mm;
+  }
+  .page-header .brand {
+    font-size: 9pt;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .page-header .doc-title {
+    font-size: 8pt;
+    color: #666;
+    font-style: italic;
+  }
+  .intro-h1 {
+    font-size: 22pt;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 7mm;
+    line-height: 1.2;
+  }
+  .intro-h1 span { color: var(--blue); }
+  .intro-lead {
+    font-size: 11.5pt;
+    line-height: 1.65;
+    color: #333;
+    margin-bottom: 8mm;
+  }
+  .intro-box {
+    background: var(--dark);
+    color: white;
+    border-radius: 8px;
+    padding: 7mm 10mm;
+    margin-bottom: 8mm;
+  }
+  .intro-box p {
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: var(--light-text);
+  }
+  .intro-box p strong { color: var(--gold); }
+  .toc-title {
+    font-size: 11pt;
+    font-weight: 800;
+    color: var(--dark);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 5mm;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 6mm;
+  }
+  .toc-item {
+    font-size: 9pt;
+    color: #333;
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+  }
+  .toc-num {
+    background: var(--gold);
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 7.5pt;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ===== JIGS PAGES ===== */
+  .jigs-page {
+    background: white;
+    padding: 14mm 16mm;
+  }
+  .jigs-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--gold);
+    padding-bottom: 3mm;
+    margin-bottom: 7mm;
+  }
+  .jigs-page-header .brand { font-size: 8pt; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dark); }
+  .jigs-page-header .pn { font-size: 8pt; color: #999; }
+
+  .section-label {
+    font-size: 7.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 5mm;
+  }
+
+  .jig-card {
+    background: var(--paper);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 5mm 7mm;
+    margin-bottom: 5mm;
+  }
+  .jig-card.blue-accent { border-left-color: var(--blue); }
+  .jig-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 4mm;
+    margin-bottom: 3mm;
+  }
+  .jig-num {
+    background: var(--dark);
+    color: var(--gold);
+    font-weight: 900;
+    font-size: 10pt;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .jig-num.blue-bg { background: var(--blue); color: white; }
+  .jig-name {
+    font-size: 12pt;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.2;
+  }
+  .jig-name .en {
+    font-size: 8.5pt;
+    font-weight: 400;
+    color: #888;
+    display: block;
+    margin-top: 1px;
+  }
+  .jig-body {
+    font-size: 9.5pt;
+    color: #444;
+    line-height: 1.55;
+    margin-left: 30mm;
+  }
+  .jig-tags {
+    display: flex;
+    gap: 2mm;
+    flex-wrap: wrap;
+    margin-top: 2.5mm;
+    margin-left: 30mm;
+  }
+  .tag {
+    font-size: 7.5pt;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .tag-skill { background: rgba(255,194,26,0.15); color: #7a5a00; }
+  .tag-tool { background: rgba(91,155,255,0.15); color: #1a4a99; }
+  .tag-time { background: rgba(20,24,28,0.08); color: #333; }
+  .tag-diff-adv { background: rgba(255,80,80,0.12); color: #a00; }
+  .tag-diff-int { background: rgba(255,160,0,0.15); color: #7a3d00; }
+
+  /* ===== SPECS PAGE ===== */
+  .specs-page {
+    background: var(--dark);
+    color: white;
+    padding: 16mm 18mm;
+  }
+  .specs-page .page-header .brand { color: white; }
+  .specs-page .page-header { border-bottom-color: rgba(255,194,26,0.4); }
+  .specs-page .page-header .doc-title { color: rgba(200,208,220,0.6); }
+  .specs-h1 {
+    font-size: 20pt;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 2mm;
+    line-height: 1.2;
+  }
+  .specs-h1 span { color: var(--gold); }
+  .specs-lead { font-size: 10pt; color: var(--light-text); margin-bottom: 8mm; line-height: 1.5; }
+  .specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin-bottom: 8mm;
+  }
+  .spec-block {
+    background: var(--mid);
+    border: 1px solid rgba(255,194,26,0.2);
+    border-radius: 8px;
+    padding: 5mm 6mm;
+  }
+  .spec-block h3 {
+    font-size: 9pt;
+    font-weight: 800;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 3mm;
+  }
+  .spec-block ul {
+    list-style: none;
+    padding: 0;
+  }
+  .spec-block ul li {
+    font-size: 9pt;
+    color: var(--light-text);
+    padding: 1.5mm 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3mm;
+  }
+  .spec-block ul li:last-child { border-bottom: none; }
+  .spec-block ul li span { color: white; font-weight: 600; font-size: 9pt; text-align: right; }
+  .materials-title {
+    font-size: 11pt;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4mm;
+  }
+  .materials-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3mm;
+  }
+  .mat-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 3mm 4mm;
+    font-size: 8.5pt;
+    color: var(--light-text);
+    text-align: center;
+  }
+  .mat-item strong { display: block; color: white; font-size: 9.5pt; margin-bottom: 1mm; }
+
+  /* ===== SAFETY / TIPS PAGE ===== */
+  .tips-page {
+    background: var(--paper);
+    padding: 16mm 18mm;
+  }
+  .tips-h1 {
+    font-size: 19pt;
+    font-weight: 900;
+    color: var(--dark);
+    margin-bottom: 2mm;
+    line-height: 1.2;
+  }
+  .tips-h1 span { color: var(--blue); }
+  .tips-lead { font-size: 10pt; color: #555; margin-bottom: 7mm; line-height: 1.5; }
+  .tips-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+  .tip-block {
+    background: white;
+    border-radius: 8px;
+    padding: 5mm 6mm;
+    border-top: 3px solid var(--blue);
+  }
+  .tip-block h3 {
+    font-size: 10pt;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 3mm;
+  }
+  .tip-block ul {
+    list-style: none;
+    padding: 0;
+  }
+  .tip-block ul li {
+    font-size: 9pt;
+    color: #444;
+    padding: 1.5mm 0;
+    padding-left: 4mm;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+    line-height: 1.4;
+  }
+  .tip-block ul li:last-child { border-bottom: none; }
+  .tip-block ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 8pt;
+  }
+  .warning-box {
+    background: rgba(255,194,26,0.12);
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: 5mm 7mm;
+    margin-top: 6mm;
+  }
+  .warning-box h3 {
+    font-size: 10pt;
+    font-weight: 800;
+    color: #7a5a00;
+    margin-bottom: 3mm;
+  }
+  .warning-box p { font-size: 9.5pt; color: #555; line-height: 1.55; }
+
+  /* ===== CLOSING PAGE ===== */
+  .closing-page {
+    background: var(--dark);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20mm;
+    text-align: center;
+  }
+  .closing-icon {
+    font-size: 48pt;
+    margin-bottom: 8mm;
+  }
+  .closing-h1 {
+    font-size: 24pt;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 5mm;
+    line-height: 1.2;
+  }
+  .closing-h1 span { color: var(--gold); }
+  .closing-p {
+    font-size: 11pt;
+    color: var(--light-text);
+    max-width: 130mm;
+    line-height: 1.65;
+    margin-bottom: 10mm;
+  }
+  .closing-steps {
+    display: flex;
+    gap: 7mm;
+    margin-bottom: 12mm;
+  }
+  .closing-step {
+    background: var(--mid);
+    border: 2px solid rgba(255,194,26,0.3);
+    border-radius: 10px;
+    padding: 6mm 8mm;
+    text-align: center;
+    max-width: 50mm;
+  }
+  .closing-step .step-num {
+    font-size: 20pt;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 2mm;
+  }
+  .closing-step p { font-size: 8.5pt; color: var(--light-text); line-height: 1.4; }
+  .closing-footer {
+    font-size: 8pt;
+    color: rgba(200,208,220,0.4);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .closing-border {
+    position: absolute;
+    top: 10mm; left: 10mm; right: 10mm; bottom: 10mm;
+    border: 2px solid rgba(255,194,26,0.2);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+
+  /* HU: 5 fichas por hoja sin desborde (el CZ desbordaba a 15 págs) */
+  .jigs-page { padding: 12mm 16mm 8mm; }
+  .jigs-page-header { margin-bottom: 5mm; }
+  .jig-card { padding: 3.5mm 6mm; margin-bottom: 3.2mm; }
+  .jig-header { margin-bottom: 2mm; }
+  .jig-tags { margin-top: 2mm; }
+  .tips-page { padding: 12mm 18mm 8mm; }
+  .tips-page .page-header { margin-bottom: 7mm; }
+  .tip-block { padding: 4mm 6mm; }
+  .tip-block ul li { padding-top: 1.1mm; padding-bottom: 1.1mm; }
+  .warning-box { margin-top: 5mm; padding: 4mm 7mm; }
+</style>
+</head>
+<body>
+<!-- 1. OLDAL: BORÍTÓ -->
+<div class="page cover">
+  <div class="cover-border"></div>
+  <div class="cover-badge">Sablonmester — Haladó sorozat</div>
+  <h1 class="cover-title">Haladó<br><span>sablonok</span></h1>
+  <p class="cover-subtitle">25 professzionális terv összetett kötésekhez, precíz marásokhoz és hatékony asztalos munkához</p>
+  <div class="cover-count">
+    <div class="count-box">
+      <span class="num">25</span>
+      <span class="lbl">Sablonterv</span>
+    </div>
+    <div class="count-box">
+      <span class="num">5</span>
+      <span class="lbl">Kategória</span>
+    </div>
+    <div class="count-box">
+      <span class="num">↑</span>
+      <span class="lbl">Szint: Haladó</span>
+    </div>
+  </div>
+  <p class="cover-footer">Sablonmester · Haladó sorozat · 2026</p>
+</div>
+
+<!-- 2. OLDAL: BEVEZETŐ + TARTALOM -->
+<div class="page intro-page">
+  <div class="page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="doc-title">Haladó sablonok — 25 terv</span>
+  </div>
+  <h1 class="intro-h1">Az alapoktól a <span>mesterségig</span></h1>
+  <p class="intro-lead">Ez az útmutató azoknak az asztalosoknak szól, akik már ismerik az alapsablonokat, és szakmai szintre szeretnék emelni a munkájukat. A 25 terv mindegyike egy konkrét kihívást old meg — az összetett kötésektől a pontos marásig és a speciális technikákig.</p>
+  <div class="intro-box">
+    <p>A gyűjtemény sablonjai <strong>a gyakorlatban tesztelve</strong> vannak. Minden terv tartalmazza a funkció leírását, az anyaglistát, az ajánlott szerszámokat és a tipikus felhasználást. <strong>Nem egyszeri projektekről van szó</strong> — hanem olyan szerszámokba való befektetésről, amelyeket évekig használni fogsz.</p>
+  </div>
+  <p class="toc-title">Tartalom — 25 sablon 5 kategóriában</p>
+  <div class="toc-grid">
+    <div class="toc-item"><span class="toc-num">1</span> Sablon fecskefarkú csapoláshoz</div>
+    <div class="toc-item"><span class="toc-num">2</span> Ujjas csapolás sablonja</div>
+    <div class="toc-item"><span class="toc-num">3</span> Csapos kötés sablonja</div>
+    <div class="toc-item"><span class="toc-num">4</span> Ékes kötés sablonja</div>
+    <div class="toc-item"><span class="toc-num">5</span> Sablon csúszó fecskefarkú csapoláshoz</div>
+    <div class="toc-item"><span class="toc-num">6</span> Vezetősín kézi felsőmaróhoz</div>
+    <div class="toc-item"><span class="toc-num">7</span> Körmarás sablonja</div>
+    <div class="toc-item"><span class="toc-num">8</span> Panelmarás sablonja</div>
+    <div class="toc-item"><span class="toc-num">9</span> Profilmásoló szán</div>
+    <div class="toc-item"><span class="toc-num">10</span> Sablon zsanérfészkek marásához</div>
+    <div class="toc-item"><span class="toc-num">11</span> Keresztvágó szán asztali körfűrészhez</div>
+    <div class="toc-item"><span class="toc-num">12</span> Gérvágó szán</div>
+    <div class="toc-item"><span class="toc-num">13</span> Lábszűkítő sablon</div>
+    <div class="toc-item"><span class="toc-num">14</span> Csapvágó sablon asztali körfűrészhez</div>
+    <div class="toc-item"><span class="toc-num">15</span> Betétléces gérkötés sablonja</div>
+    <div class="toc-item"><span class="toc-num">16</span> Tipliző sablon (haladó)</div>
+    <div class="toc-item"><span class="toc-num">17</span> Pillangókötés sablonja</div>
+    <div class="toc-item"><span class="toc-num">18</span> Sablon fiókvezető sínekhez</div>
+    <div class="toc-item"><span class="toc-num">19</span> Zsebfuratos (ferde furatú) kötés sablonja</div>
+    <div class="toc-item"><span class="toc-num">20</span> Ülőbútor-lábak dőlésszögének sablonja</div>
+    <div class="toc-item"><span class="toc-num">21</span> Nyitott csapolású (bridle) kötés sablonja</div>
+    <div class="toc-item"><span class="toc-num">22</span> Dobozgerenda-sablon</div>
+    <div class="toc-item"><span class="toc-num">23</span> Támasz esztergáláskor</div>
+    <div class="toc-item"><span class="toc-num">24</span> Sablon ABS élzáró levágásához</div>
+    <div class="toc-item"><span class="toc-num">25</span> Körző az ülőlap kivájásához</div>
+  </div>
+</div>
+
+<!-- 3. OLDAL: 1–5. sablon -->
+<div class="page jigs-page">
+  <div class="jigs-page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="pn">3. oldal</span>
+  </div>
+  <p class="section-label">A kategória — Haladó kötések (1–5. sablon)</p>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">1</span>
+      <div class="jig-name">Sablon fecskefarkú csapoláshoz<span class="en">Dovetail Jig</span></div>
+    </div>
+    <p class="jig-body">Precíz vezetők a 14°-os profilú maróhoz lehetővé teszik a fecskefarkak és a csapok kimarását egyetlen beállításban. 200 mm-es alap 18 mm-es bükk rétegelt lemezből + alumínium vezetőprofil. Alkalmas fiókokhoz, ládákhoz és dekoratív sarokkötésekhez.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Felsőmaró</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 3–4 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">2</span>
+      <div class="jig-name">Ujjas csapolás sablonja<span class="en">Box Joint Jig</span></div>
+    </div>
+    <p class="jig-body">Állítható vezetőcsapos sablon az egyenes ujjakhoz (box joints) asztali körfűrészen vagy felsőmarón. A pontos csappal rendelkező rendszer egyenletes 6 mm, 8 mm vagy 10 mm-es osztást biztosít. Klasszikus megoldás dobozokhoz, fiókokhoz és díszes kötésekhez.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Fűrész / Felsőmaró</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2–3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">3</span>
+      <div class="jig-name">Csapos kötés sablonja<span class="en">Mortise &amp; Tenon Jig</span></div>
+    </div>
+    <p class="jig-body">Sablon a csaplyuk (mortise) és a csap (tenon) marásához ugyanazzal a beállítással. Tölgy vezetőlécek, állítható ütközők 20–80 mm-es csaphosszhoz. Alapkötés bútorokhoz, asztalokhoz és keretekhez.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Felsőmaró</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 4–5 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">4</span>
+      <div class="jig-name">Ékes kötés sablonja<span class="en">Wedge Joint Jig</span></div>
+    </div>
+    <p class="jig-body">Vezetőblokk ismétlődő ékes kötésekhez pontos 1:8 vagy 1:6 szög alatt. Fa ékek, kések és díszes intarziák készítéséhez használják. Egyszerű beállítás szögütközővel.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Fűrész</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 1–2 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">5</span>
+      <div class="jig-name">Sablon csúszó fecskefarkú csapoláshoz<span class="en">Sliding Dovetail Jig</span></div>
+    </div>
+    <p class="jig-body">Vezetősín a csúszó fecskefarkú horony (sliding dovetail) marásához, polcok, osztófalak és keresztfák pontos és szilárd illesztéséhez. A mélység 6–25 mm között állítható. A kötés összeszereléséhez nem kell ragasztó.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Felsőmaró</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 2–3 óra</span>
+    </div>
+  </div>
+</div>
+
+<!-- 4. OLDAL: 6–10. sablon -->
+<div class="page jigs-page">
+  <div class="jigs-page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="pn">4. oldal</span>
+  </div>
+  <p class="section-label">B kategória — Precíz marás (6–10. sablon)</p>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">6</span>
+      <div class="jig-name">Vezetősín kézi felsőmaróhoz<span class="en">Router Guide Rail</span></div>
+    </div>
+    <p class="jig-body">600 mm-es alumínium vezetősín szorítókkal és csúszó talppal. Pontos egyenes hornyokat, élmegmunkálást és illesztékek marását teszi lehetővé. Beállítási pontosság ± 0,5 mm 500 mm hosszon.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi felsőmaró</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2–3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">7</span>
+      <div class="jig-name">Körmarás sablonja<span class="en">Circle Routing Jig</span></div>
+    </div>
+    <p class="jig-body">Forgó keret pontos, 100–600 mm átmérőjű körök marásához. Rögzítőcsap a középpontban, alumínium keret állítható karhosszal. Ideális kivágásokhoz, díszes körökhöz és lyukakhoz a lapban.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi felsőmaró</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2–3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">8</span>
+      <div class="jig-name">Panelmarás sablonja<span class="en">Panel Raising Jig</span></div>
+    </div>
+    <p class="jig-body">Csúszó támasz panelek profilos széleinek marásához felsőmaró-asztalon. Állítható dőlésszög 5°–15° a különböző profilmarókhoz. Megakadályozza a rezgést és a rostok kitörését.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Felsőmaró-asztal</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3–4 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">9</span>
+      <div class="jig-name">Profilmásoló szán<span class="en">Coping Sled</span></div>
+    </div>
+    <p class="jig-body">Szán a felsőmaró-asztalra a keresztfák és keretek profilos végeinek marásához. A biztonsági leszorító megakadályozza a munkadarab kitépődését. Tömörfa bútorok — ajtók, keretek, szekrénykék — készítéséhez.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Felsőmaró-asztal</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">10</span>
+      <div class="jig-name">Sablon zsanérfészkek marásához<span class="en">Hinge Mortise Jig</span></div>
+    </div>
+    <p class="jig-body">Pontos sablon zsanérfészek marásához ajtón és tokon. Állítható 60 mm-es, 80 mm-es és 100 mm-es zsanérokhoz. A vezetőcsapok pontos átmenetet biztosítanak az ajtó és a keret között.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi felsőmaró</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2 óra</span>
+    </div>
+  </div>
+</div>
+
+<!-- 5. OLDAL: 11–15. sablon -->
+<div class="page jigs-page">
+  <div class="jigs-page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="pn">5. oldal</span>
+  </div>
+  <p class="section-label">C kategória — Asztali körfűrész és szánok (11–15. sablon)</p>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">11</span>
+      <div class="jig-name">Keresztvágó szán asztali körfűrészhez<span class="en">Table Saw Crosscut Sled</span></div>
+    </div>
+    <p class="jig-body">500×600 mm-es szán kettős vezetősínnel pontos, merőleges vágásokhoz asztali körfűrészen. Alumínium vezetősínek az asztal hornyaiban, állítható ütköző ismételt vágásokhoz, leszorító kar legfeljebb 60 mm-es munkadarabokhoz.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Asztali körfűrész</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 5–6 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">12</span>
+      <div class="jig-name">Gérvágó szán<span class="en">Miter Sled</span></div>
+    </div>
+    <p class="jig-body">Pontos gérvágó szán állítható ütközőkkel 30°, 45° és 60°-os szögekhez. 600 mm-es MDF alap, alumínium vezetősínek, pontosság ±0,2°. Ideális keretekhez, bútorokhoz és dekoratív elemekhez.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Asztali körfűrész</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 4–5 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">13</span>
+      <div class="jig-name">Lábszűkítő sablon<span class="en">Tapering Jig</span></div>
+    </div>
+    <p class="jig-body">Állítható sablon lábszűkítő vágásokhoz asztali körfűrészen — asztal- és székláb elvékonyítása különböző szögek alatt. Skálás billenő keret, leszorító szorítók és vezetősín a vágások ismétléséhez ±0,5 mm/m pontossággal.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Asztali körfűrész</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">14</span>
+      <div class="jig-name">Csapvágó sablon asztali körfűrészhez<span class="en">Tenon Jig for Table Saw</span></div>
+    </div>
+    <p class="jig-body">Függőleges vezetőblokk csapok vágásához asztali körfűrészen. Állítható leszorítás, magassági ütköző és oldalvezető biztosítja a csapok ismétlését 0,3 mm-en belüli eltéréssel. Biztonságosabb alternatíva a csapok kézi marásához.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Asztali körfűrész</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3–4 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">15</span>
+      <div class="jig-name">Betétléces gérkötés sablonja<span class="en">Spline Jig</span></div>
+    </div>
+    <p class="jig-body">Sablon a betétléces gérkötés (spline) hornyainak marásához keretek és dobozok sarkaiban. Állítható szög 45°–90°, mélységütköző 4–10 mm-es hornyokhoz. A betétléces kötés akár 3×-ra erősíti a sarokkötést.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi felsőmaró / Fűrész</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2 óra</span>
+    </div>
+  </div>
+</div>
+
+<!-- 6. OLDAL: 16–20. sablon -->
+<div class="page jigs-page">
+  <div class="jigs-page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="pn">6. oldal</span>
+  </div>
+  <p class="section-label">D kategória — Fúrás és speciális kötések (16–20. sablon)</p>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">16</span>
+      <div class="jig-name">Tipliző sablon (haladó)<span class="en">Dowel Jig — Advanced</span></div>
+    </div>
+    <p class="jig-body">Haladó sablon tiplik fúrásához két lépésben — mindkét összekapcsolandó alkatrészbe áthelyezés nélkül. A tipli elhelyezésének pontossága ±0,2 mm. Alkalmas tömörfa asztalokhoz, szekrényekhez és polcokhoz.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi fúrógép</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">17</span>
+      <div class="jig-name">Pillangókötés sablonja<span class="en">Butterfly Key Jig</span></div>
+    </div>
+    <p class="jig-body">Sablon pillangó alakú horony (butterfly key/bowtie) marásához a tömörfa repedéseinek megerősítésére. Két méretű MDF sablon (50 mm és 80 mm), vezetőhüvely kézi felsőmaróhoz. Dekoratív és funkcionális elem.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi felsőmaró</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 2–3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">18</span>
+      <div class="jig-name">Sablon fiókvezető sínekhez<span class="en">Drawer Slide Jig</span></div>
+    </div>
+    <p class="jig-body">Állítható sablon fém fiókvezető sínrendszerek pontos elhelyezéséhez a szekrénytestben. A mélységütköző és a magasságvezető biztosítja a sínek párhuzamosságát 0,5 mm-en belüli eltéréssel 500 mm hosszon.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi fúrógép</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">19</span>
+      <div class="jig-name">Zsebfuratos (ferde furatú) kötés sablonja<span class="en">Pocket Hole Jig</span></div>
+    </div>
+    <p class="jig-body">Házi alternatíva a kereskedelmi Kreg sablonokhoz — bükk vezetőblokk hüvellyel a 15°-os ferde furat fúrásához. 15–38 mm vastag anyagokhoz. A kötés erősebb, mint a hagyományos csavarozás a homloklapba.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi fúrógép</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 1–2 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">20</span>
+      <div class="jig-name">Ülőbútor-lábak dőlésszögének sablonja<span class="en">Chair Leg Angle Jig</span></div>
+    </div>
+    <p class="jig-body">Kombinált sablon fúráshoz és fészekmaráshoz zsámolyok és székek lábaihoz kettős dőlésszög alatt (5°×7° vagy 7°×10°). Ékbetétek tömör bükkből. Összetett kötés, amelyhez egyébként marógép szükséges.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi fúrógép + Felsőmaró</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 4–5 óra</span>
+    </div>
+  </div>
+</div>
+
+<!-- 7. OLDAL: 21–25. sablon -->
+<div class="page jigs-page">
+  <div class="jigs-page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="pn">7. oldal</span>
+  </div>
+  <p class="section-label">E kategória — Speciális technikák (21–25. sablon)</p>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">21</span>
+      <div class="jig-name">Nyitott csapolású (bridle) kötés sablonja<span class="en">Bridle Joint Jig</span></div>
+    </div>
+    <p class="jig-body">Vezetőblokk asztali körfűrészhez — egy beállításban vágja ki a nyitott csapolás (bridle) hornyát és csapját. A kötést keretekben és szerkezetekben használják, ahol merőleges faelemek keresztezik egymást a keresztmetszet gyengítése nélkül.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Asztali körfűrész</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">22</span>
+      <div class="jig-name">Dobozgerenda-sablon<span class="en">Box Beam Jig</span></div>
+    </div>
+    <p class="jig-body">Szorító- és vezetőrendszer vékony lapokból ragasztott üreges dobozgerendák (box beam) ragasztásához. A vezetősínek megakadályozzák az alakváltozást a ragasztó kötése közben, az oldalsó ívek biztosítják a keresztmetszet derékszögűségét. Gerendák legfeljebb 50×80 mm-ig.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Szorítók + Ragasztó</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3–4 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">23</span>
+      <div class="jig-name">Támasz esztergáláskor<span class="en">Spindle Turning Steady Rest</span></div>
+    </div>
+    <p class="jig-body">Fa állótámasz hosszú és vékony orsók esztergálásához az esztergán. Három állítható POM görgő támasztja meg a munkadarabot 10–60 mm átmérőig. Megakadályozza a behajlást és a rezgést megmunkálás közben.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Eszterga</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3–4 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card blue-accent">
+    <div class="jig-header">
+      <span class="jig-num blue-bg">24</span>
+      <div class="jig-name">Sablon ABS élzáró levágásához<span class="en">Edge Banding Trimmer Jig</span></div>
+    </div>
+    <p class="jig-body">Vezetőblokk a kiálló ABS- vagy furnér élzáró pontos levágásához mindkét oldalon, egy áthaladásban. Állítható vágásmélység, leszorítás a lap élére, cserélhető kés. Tiszta vágás a felület megkarcolása nélkül.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi kés / Felsőmaró</span>
+      <span class="tag tag-diff-int">Középhaladó</span>
+      <span class="tag tag-time">Elkészítés: 2 óra</span>
+    </div>
+  </div>
+
+  <div class="jig-card">
+    <div class="jig-header">
+      <span class="jig-num">25</span>
+      <div class="jig-name">Körző az ülőlap kivájásához<span class="en">Chair Seat Compass Jig</span></div>
+    </div>
+    <p class="jig-body">Állítható körző ülés homorú kialakításához zsámoly vagy pad ülőlapján felsőmaróval. Forgókar 200–400 mm, mélységütköző a különböző marók átmérőihez. Az eredmény ergonomikusan kivájt ülés CNC-gép nélkül.</p>
+    <div class="jig-tags">
+      <span class="tag tag-skill">Kézi felsőmaró</span>
+      <span class="tag tag-diff-adv">Haladó</span>
+      <span class="tag tag-time">Elkészítés: 3 óra</span>
+    </div>
+  </div>
+</div>
+
+<!-- 8. OLDAL: SPECIFIKÁCIÓK + ANYAGOK -->
+<div class="page specs-page">
+  <div class="page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="doc-title">Haladó sablonok — Specifikáció</span>
+  </div>
+  <h2 class="specs-h1">Paraméterek és <span>anyagok</span></h2>
+  <p class="specs-lead">Áttekintés a haladó sablonok készítésének legfontosabb specifikációiról. Az értékek a szabványos konfigurációra érvényesek — a konkrét méreteket igazítsd a saját szerszámaidhoz.</p>
+
+  <div class="specs-grid">
+    <div class="spec-block">
+      <h3>Sablonok pontossága</h3>
+      <ul>
+        <li>Fecskefarkú kötés <span>± 0,2 mm</span></li>
+        <li>Ujjas csapolás <span>± 0,2 mm</span></li>
+        <li>Csapos kötés <span>± 0,3 mm</span></li>
+        <li>Keresztvágó szán (crosscut) <span>± 0,1°</span></li>
+        <li>Gérvágó szán <span>± 0,2°</span></li>
+        <li>Tiplis kötés <span>± 0,2 mm</span></li>
+      </ul>
+    </div>
+    <div class="spec-block">
+      <h3>Ajánlott szerszámok</h3>
+      <ul>
+        <li>Kézi felsőmaró (min.) <span>1 200 W</span></li>
+        <li>Fűrésztárcsa (min.) <span>Ø 250 mm</span></li>
+        <li>Fúrógép <span>650 W / 13 mm</span></li>
+        <li>Szalagcsiszoló <span>75 × 533 mm</span></li>
+        <li>Acél hézagmérők <span>0,02 mm-es készlet</span></li>
+        <li>Kombinált derékszög <span>300 mm</span></li>
+      </ul>
+    </div>
+    <div class="spec-block">
+      <h3>Elkészítési idők (becslés)</h3>
+      <ul>
+        <li>Egyszerű sablonok <span>1–2 óra</span></li>
+        <li>Közepesen összetettek <span>2–4 óra</span></li>
+        <li>Összetett sablonok <span>4–6 óra</span></li>
+        <li>Kalibrálás + beállítás <span>+30–60 perc</span></li>
+        <li>Teljes sorozat (25) <span>kb. 70 óra</span></li>
+      </ul>
+    </div>
+    <div class="spec-block">
+      <h3>Tartósság (ciklusok)</h3>
+      <ul>
+        <li>Bükk vezetőblokkok <span>1 000–5 000</span></li>
+        <li>MDF sablonok <span>200–500</span></li>
+        <li>Alumínium vezetősínek <span>10 000+</span></li>
+        <li>POM hüvelyek <span>5 000+</span></li>
+        <li>Fa ütközők <span>500–2 000</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="materials-title">Alapanyagok a sablonok készítéséhez</p>
+  <div class="materials-grid">
+    <div class="mat-item"><strong>Tömör bükk</strong>18–24 mm — vezetőblokkok, ütközők</div>
+    <div class="mat-item"><strong>Rétegelt lemez 18 mm</strong>Alapok, szánok, alátétek</div>
+    <div class="mat-item"><strong>MDF 12 mm</strong>Sablonok, segédalkatrészek</div>
+    <div class="mat-item"><strong>Alumínium T-horony</strong>Vezetősínek az asztal hornyaiba</div>
+    <div class="mat-item"><strong>M6 csavarok</strong>T-anyák, imbuszcsavarok</div>
+    <div class="mat-item"><strong>POM (Delrin)</strong>Fúróhüvelyek, csúszó alkatrészek</div>
+  </div>
+</div>
+
+<!-- 9. OLDAL: TIPPEK + BIZTONSÁG -->
+<div class="page tips-page">
+  <div class="page-header">
+    <span class="brand">Sablonmester</span>
+    <span class="doc-title">Haladó sablonok — Tippek és biztonság</span>
+  </div>
+  <h2 class="tips-h1">Tippek <span>haladó munkákhoz</span></h2>
+  <p class="tips-lead">A sablonok annyira pontosak, amennyire pontosan készültek. Szánj időt a kalibrálásra — a kezdeti pontosságba fektetett idő órákat takarít meg a javításokon.</p>
+
+  <div class="tips-cols">
+    <div class="tip-block">
+      <h3>Kalibrálás és beállítás</h3>
+      <ul>
+        <li>Minden új sablont ellenőrizz hézagmérővel vagy derékszöggel</li>
+        <li>Az asztal hornyaiba illő vezetősíneknek könnyen, holtjáték nélkül kell járniuk</li>
+        <li>Kötéspróba: 0,2 mm-ig terjedő hézag = rendben, több = állítsd az ütközőt</li>
+        <li>Fűrészszánok: minden áthelyezés után ellenőrizd</li>
+        <li>A fa vezetőblokkokat lakkozd — a nedvességfelvétel megváltoztatja a méretet</li>
+      </ul>
+    </div>
+    <div class="tip-block">
+      <h3>Anyag-előkészítés</h3>
+      <ul>
+        <li>A fát a gyártás előtt 48 óráig hagyd akklimatizálódni a műhelyben</li>
+        <li>A vezetőblokkok mindig tömör bükkből vagy juharból készüljenek — kemény fából</li>
+        <li>Az MDF sablonokat mindkét oldalon lakkozd a stabilitásért</li>
+        <li>Alumínium sínek: kerüld az eloxáltakat — rosszabbul csúsznak</li>
+        <li>A csavarkötéseket nyomatékkulccsal húzd meg — 4–6 Nm</li>
+      </ul>
+    </div>
+    <div class="tip-block">
+      <h3>Hatékony munkafolyamat</h3>
+      <ul>
+        <li>Készíts próbadarabokat ugyanabból a fából, mint a projekt</li>
+        <li>Minden kötést ellenőrizz 3 próbadarabon a sorozat előtt</li>
+        <li>Jelöld meg a sablonokat leírással + az elkészítés dátumával</li>
+        <li>Őrizd meg a kalibrálási feljegyzéseket — térj vissza hozzájuk</li>
+        <li>Kombináld a sablonokat: a csapokat fűrésszel vágd, a csaplyukakat felsőmaróval told</li>
+      </ul>
+    </div>
+    <div class="tip-block">
+      <h3>Sablonok karbantartása</h3>
+      <ul>
+        <li>Munka után fújd ki a hornyokat a forgácstól</li>
+        <li>A fa vezetőblokkokat időnként csiszold át P180-nal</li>
+        <li>Az alumínium síneket acetonnal tisztítsd — eltávolítja a gyantát</li>
+        <li>A csavarokat és anyákat évente kétszer kend meg viasszal</li>
+        <li>A hibás sablont azonnal javítsd meg — a pontatlan sablon elrontja a munkát</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <h3>⚠ Biztonság haladó sablonokkal végzett munkánál</h3>
+    <p>Az összetett sablonokat (szánok, vezetőblokkok asztali körfűrészhez) mindig próbáld ki kikapcsolt géppel. Ellenőrizd a szabad mozgást, az ütközőket és a leszorító rendszereket. Soha ne dolgozz motoros gépen leszorító kar vagy védőburkolat nélkül. A fecskefarkú csapoláshoz való sablonokhoz pontosan élezett marók kellenek — a tompa maró a rostok kiszakadását és veszélyes rezgést okoz.</p>
+  </div>
+</div>
+
+<!-- 10. OLDAL: ZÁRÁS -->
+<div class="page closing-page">
+  <div class="closing-border"></div>
+  <div class="closing-icon">🏆</div>
+  <h2 class="closing-h1">A mester asztalos <span>okosan dolgozik</span></h2>
+  <p class="closing-p">Mind a 25 sablon úgy készült, hogy időt takarítson meg neked és növelje a pontosságot. Nem kell egyszerre mindet elkészítened — kezdd azokkal, amelyekre az aktuális projekthez szükséged van.</p>
+  <div class="closing-steps">
+    <div class="closing-step">
+      <span class="step-num">1</span>
+      <p>Válaszd ki azt a sablont, amely az aktuális projekthez hiányzik</p>
+    </div>
+    <div class="closing-step">
+      <span class="step-num">2</span>
+      <p>Készíts próbadarabot, és kalibrálj a sorozatgyártás előtt</p>
+    </div>
+    <div class="closing-step">
+      <span class="step-num">3</span>
+      <p>Dokumentáld a beállításokat — a következő projektnél visszatérsz hozzájuk</p>
+    </div>
+  </div>
+  <p class="closing-footer">Sablonmester · Haladó sorozat</p>
+</div>
+
+</body>
+</html>
